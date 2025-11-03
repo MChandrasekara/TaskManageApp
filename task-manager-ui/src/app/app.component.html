@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <app-login *ngIf="!auth.isLoggedIn()" (onLogin)="onLoggedIn()"></app-login>
+
+  <div *ngIf="auth.isLoggedIn()" class="main">
+    <header>
+      <h1>Task Manager</h1>
+      <button (click)="logout()">Logout</button>
+    </header>
+
+    <div class="content">
+      <div class="left">
+        <app-task-list (editTask)="onEdit($event)"></app-task-list>
+      </div>
+      <div class="right">
+        <app-task-form [task]="selectedTask" (saved)="onSaved()" ></app-task-form>
+      </div>
+    </div>
+  </div>
+</div>
